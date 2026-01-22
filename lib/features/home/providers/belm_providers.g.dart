@@ -33,7 +33,7 @@ final class BelmListProvider
   BelmList create() => BelmList();
 }
 
-String _$belmListHash() => r'109954088f9411c5c8595773e00f3d0800914ac0';
+String _$belmListHash() => r'ac49766bca9ce2b630b9e50b139829107192f116';
 
 abstract class _$BelmList extends $AsyncNotifier<List<BelmModel>> {
   FutureOr<List<BelmModel>> build();
@@ -107,7 +107,7 @@ final class BelmByIdProvider
   }
 }
 
-String _$belmByIdHash() => r'e839f67afe44271fc501d8d754637ef80098406b';
+String _$belmByIdHash() => r'df9378e39891077512a04ff821308e7964957697';
 
 final class BelmByIdFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<BelmModel?>, String> {
@@ -126,3 +126,78 @@ final class BelmByIdFamily extends $Family
   @override
   String toString() => r'belmByIdProvider';
 }
+
+@ProviderFor(currentMinuteTicker)
+final currentMinuteTickerProvider = CurrentMinuteTickerProvider._();
+
+final class CurrentMinuteTickerProvider
+    extends $FunctionalProvider<AsyncValue<int>, int, Stream<int>>
+    with $FutureModifier<int>, $StreamProvider<int> {
+  CurrentMinuteTickerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentMinuteTickerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$currentMinuteTickerHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<int> create(Ref ref) {
+    return currentMinuteTicker(ref);
+  }
+}
+
+String _$currentMinuteTickerHash() =>
+    r'b5958dbde9a900f178c232258bc7785d296b3578';
+
+@ProviderFor(upcomingTimes)
+final upcomingTimesProvider = UpcomingTimesProvider._();
+
+final class UpcomingTimesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<UpcomingTime>>,
+          List<UpcomingTime>,
+          FutureOr<List<UpcomingTime>>
+        >
+    with
+        $FutureModifier<List<UpcomingTime>>,
+        $FutureProvider<List<UpcomingTime>> {
+  UpcomingTimesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'upcomingTimesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$upcomingTimesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<UpcomingTime>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<UpcomingTime>> create(Ref ref) {
+    return upcomingTimes(ref);
+  }
+}
+
+String _$upcomingTimesHash() => r'1c0eaf6c0ee11a81f8f649f4c02be33251a4544f';

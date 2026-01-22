@@ -47,19 +47,19 @@ class CategorySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Text(
-              'Browse By Category',
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(width: 8),
-            Icon(Icons.info_outline, size: 18, color: AppColors.textHints),
-          ],
-        ),
-        const SizedBox(height: 16),
+        // Row(
+        //   children: [
+        //     Text(
+        //       'Browse By Category',
+        //       style: Theme.of(
+        //         context,
+        //       ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+        //     ),
+        //     const SizedBox(width: 8),
+        //     Icon(Icons.info_outline, size: 18, color: AppColors.textHints),
+        //   ],
+        // ),
+        // const SizedBox(height: 16),
         // SizedBox(
         //   height: 120, // Check height constraint
         //   child: ListView.separated(

@@ -39,7 +39,6 @@ class HomeScreen extends ConsumerWidget {
                     const CustomHeader(),
                     const SizedBox(height: 32),
                     const CategorySection(),
-                    const SizedBox(height: 32),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -85,7 +84,6 @@ class HomeScreen extends ConsumerWidget {
                           onEdit: (belm) =>
                               _showEditDialog(context, ref, belm.id, belm.name),
                           onDelete: (belm) {
-                            // If deleted belm matches selection, clear selection
                             if (belm.id == selectedBelmId) {
                               ref.read(selectedBelmIdProvider.notifier).state =
                                   null;

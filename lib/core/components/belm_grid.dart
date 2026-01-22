@@ -7,7 +7,7 @@ import '../theme/app_colors.dart';
 class BelmGrid extends StatelessWidget {
   final List<BelmModel> belms;
   final Function(BelmModel) onBelmTap;
-  final VoidCallback onAddBelm; // New callback
+  final VoidCallback onAddBelm;
   final Function(BelmModel)? onEdit;
   final Function(BelmModel)? onDelete;
 
@@ -23,48 +23,25 @@ class BelmGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (belms.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32.0),
-          child: Column(
-            children: [
-              const Icon(
-                Icons.folder_open,
-                size: 64,
-                color: AppColors.textHints,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'No folders found',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
+      return _AddBelmCard(onTap: onAddBelm);
     }
 
-    // Determine grid columns based on layout
-    int crossAxisCount = 2; // Mobile default
+    int crossAxisCount = 2;
     if (ResponsiveLayout.isTablet(context)) {
       crossAxisCount = 3;
     } else if (ResponsiveLayout.isDesktop(context)) {
       crossAxisCount = 4;
     }
-
-    // Always show at least the "Add" button, or just append it
     final totalItems = belms.length + 1;
 
     return GridView.builder(
-      physics: const NeverScrollableScrollPhysics(), // Scroll handled by parent
+      physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
         mainAxisSpacing: 16,
         crossAxisSpacing: 16,
-        childAspectRatio: 3.7, 
+        childAspectRatio: 3.7,
       ),
       itemCount: totalItems,
       itemBuilder: (context, index) {
@@ -86,7 +63,6 @@ class BelmGrid extends StatelessWidget {
 
 class _AddBelmCard extends StatelessWidget {
   final VoidCallback onTap;
-
   const _AddBelmCard({required this.onTap});
 
   @override

@@ -70,6 +70,7 @@ class BelmDetailScreen extends ConsumerWidget {
                   account.id,
                   account.name,
                   account.email,
+                  account.noHp,
                   account.password,
                 ),
                 onDelete: () => _showDeleteConfirmation(
@@ -96,6 +97,7 @@ class BelmDetailScreen extends ConsumerWidget {
   void _showAddAccountDialog(BuildContext context, WidgetRef ref) {
     final nameController = TextEditingController();
     final emailController = TextEditingController();
+    final noHpController = TextEditingController();
     final passwordController = TextEditingController();
 
     showDialog(
@@ -150,6 +152,7 @@ class BelmDetailScreen extends ConsumerWidget {
                       belmId,
                       nameController.text.trim(),
                       emailController.text.trim(),
+                      int.parse(noHpController.text.trim()),
                       passwordController.text.trim(),
                     );
                 if (context.mounted) Navigator.pop(context);
@@ -168,16 +171,18 @@ class BelmDetailScreen extends ConsumerWidget {
     String id,
     String currentName,
     String currentEmail,
+    int? currentNoHp,
     String currentPassword,
   ) {
     final nameController = TextEditingController(text: currentName);
     final emailController = TextEditingController(text: currentEmail);
+    final noHpController = TextEditingController(text: currentNoHp.toString());
     final passwordController = TextEditingController(text: currentPassword);
 
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Edit Account'),
+        title: const Text('Edit Akun'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -193,6 +198,14 @@ class BelmDetailScreen extends ConsumerWidget {
               controller: emailController,
               decoration: const InputDecoration(
                 labelText: 'Email',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: noHpController,
+              decoration: const InputDecoration(
+                labelText: 'No HP',
                 border: OutlineInputBorder(),
               ),
             ),
@@ -223,7 +236,9 @@ class BelmDetailScreen extends ConsumerWidget {
                       id,
                       nameController.text.trim(),
                       emailController.text.trim(),
+                      noHpController.text.trim().isEmpty ? null : int.parse(noHpController.text.trim()),
                       passwordController.text.trim(),
+                      
                     );
                 if (context.mounted) Navigator.pop(context);
               }

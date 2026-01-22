@@ -29,6 +29,13 @@ class MinimalTextField extends StatelessWidget {
         labelStyle: TextStyle(
           color: Colors.grey[800],
           fontWeight: FontWeight.w400,
+          fontSize: 14
+        ),
+        hintStyle: TextStyle(
+          color: Colors.grey[400],
+          fontWeight: FontWeight.w400,
+          fontSize: 12,
+          letterSpacing: 0.1,
         ),
         filled: true,
         fillColor: Colors.grey[60] ?? const Color(0xFFF7F7F8),

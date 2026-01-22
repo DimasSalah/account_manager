@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../data/models/account_model.dart';
+import '../data/models/account_success_model.dart';
 import '../data/repository/account_repository.dart';
 
 part 'account_providers.g.dart';
@@ -17,6 +18,7 @@ class AccountProviders extends _$AccountProviders {
     String belmId,
     String name,
     String email,
+    int? noHp,
     String password,
   ) async {
     final repository = await ref.read(accountRepositoryProvider.future);
@@ -25,8 +27,9 @@ class AccountProviders extends _$AccountProviders {
       belmId: belmId,
       name: name,
       email: email,
+      noHp: noHp,
       password: password,
-      success: 0,
+      success: [],
     );
     await repository.addAccount(newAccount);
     state = AsyncData(repository.getAccountByBelmId(belmId));
@@ -36,6 +39,7 @@ class AccountProviders extends _$AccountProviders {
     String id,
     String name,
     String email,
+    int? noHp,
     String password,
   ) async {
     final repository = await ref.read(accountRepositoryProvider.future);
@@ -44,6 +48,7 @@ class AccountProviders extends _$AccountProviders {
       final updateAccount = account.copyWith(
         name: name,
         email: email,
+        noHp: noHp,
         password: password,
       );
       await repository.updateAccount(updateAccount);
@@ -63,13 +68,26 @@ class AccountProviders extends _$AccountProviders {
     }
   }
 
-  Future<void> incrementSuccess(String id) async {
+  Future<void> addSuccess(String id, DateTime date) async {
     final repository = await ref.read(accountRepositoryProvider.future);
     final account = repository.getAccountById(id);
     if (account != null) {
-      final updateAccount = account.copyWith(success: account.success + 1);
+      final updateAccount = account.copyWith(
+        success: [
+          ...account.success,
+          AccountSuccessModel(
+            id: DateTime.now().millisecondsSinceEpoch.toString(),
+            belmId: account.belmId,
+            accountId: id,
+            date: date.toString(),
+            success: true,
+          ),
+        ],
+      );
       await repository.updateAccount(updateAccount);
       state = AsyncData(repository.getAccountByBelmId(account.belmId));
+    } else {
+      throw Exception('Account not found');
     }
   }
 }

@@ -21,15 +21,16 @@ class AccountModelAdapter extends TypeAdapter<AccountModel> {
       belmId: fields[1] as String,
       name: fields[2] as String,
       email: fields[3] as String,
-      password: fields[4] as String,
-      success: (fields[5] as num).toInt(),
+      noHp: (fields[4] as num?)?.toInt(),
+      password: fields[5] as String,
+      success: (fields[6] as List?)?.cast<AccountSuccessModel>() ?? [],
     );
   }
 
   @override
   void write(BinaryWriter writer, AccountModel obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -39,8 +40,10 @@ class AccountModelAdapter extends TypeAdapter<AccountModel> {
       ..writeByte(3)
       ..write(obj.email)
       ..writeByte(4)
-      ..write(obj.password)
+      ..write(obj.noHp)
       ..writeByte(5)
+      ..write(obj.password)
+      ..writeByte(6)
       ..write(obj.success);
   }
 

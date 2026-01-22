@@ -50,7 +50,7 @@ final class AccountProvidersProvider
   }
 }
 
-String _$accountProvidersHash() => r'3f3dbde7e301295f93fd4aec1d114155f56d41c9';
+String _$accountProvidersHash() => r'e4353822cb545eefc26b45f9c79d0860eb720f43';
 
 final class AccountProvidersFamily extends $Family
     with
